@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Workout Tracker</p>
+        <h1>Plan the week. Log the work.</h1>
+        <p class="hero-copy">A simple workout planner built for desktop and phone. Add sessions, track completion, and save your weekly training in your browser.</p>
+      </div>
+      <div class="stats-grid" aria-label="Weekly workout stats">
+        <article class="stat-card">
+          <span id="plannedCount">0</span>
+          <p>Planned</p>
+        </article>
+        <article class="stat-card">
+          <span id="completedCount">0</span>
+          <p>Completed</p>
+        </article>
+        <article class="stat-card">
+          <span id="consistencyScore">0%</span>
+          <p>Consistency</p>
+        </article>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <p class="eyebrow">Add Session</p>
+          <h2>New Workout</h2>
+        </div>
+
+        <form id="workoutForm" class="workout-form">
+          <label>
+            Day
+            <select id="dayInput" required>
+              <option value="">Select day</option>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+          </label>
+
+          <label>
+            Training Type
+            <select id="typeInput" required>
+              <option value="">Select type</option>
+              <option>Strength</option>
+              <option>Run</option>
+              <option>Mobility</option>
+              <option>Core</option>
+              <option>Conditioning</option>
+              <option>Rest / Recovery</option>
+            </select>
+          </label>
+
+          <label>
+            Workout Name
+            <input id="nameInput" type="text" placeholder="Upper Body, Easy Run, Leg Day..." required />
+          </label>
+
+          <label>
+            Details
+            <textarea id="detailsInput" rows="6" placeholder="Exercises, sets, reps, weight, mileage, pace, notes..."></textarea>
+          </label>
+
+          <button type="submit">Add Workout</button>
+        </form>
+      </section>
+
+      <section class="panel week-panel">
+        <div class="panel-header row-header">
+          <div>
+            <p class="eyebrow">Weekly Plan</p>
+            <h2>This Week</h2>
+          </div>
+          <button id="clearButton" class="secondary-button" type="button">Clear Week</button>
+        </div>
+
+        <div id="weekGrid" class="week-grid" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
